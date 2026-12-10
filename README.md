@@ -63,6 +63,11 @@ Prácticas sobre creación, gestión, monitorización y comunicación entre proc
   - Configuración del directorio de trabajo en la carpeta temporal (`java.io.tmpdir`) y de la variable de entorno `AUDITOR_RED`.
   - Salida en tiempo real con `inheritIO()` y comprobación del código de salida con `waitFor()`.
 
+- **[Actividad 4: Orquestador y Trabajador](Ejercicios%20Procesos/Actividad4)**
+  - Lanzamiento de un proceso hijo Java (`Trabajador.java`) desde un proceso padre (`Orquestador.java`) mediante `ProcessBuilder` y classpath dinámico.
+  - Inspección del proceso hijo con `ProcessHandle` (`pid()`, `info().user()` y `info().startInstant()`).
+  - Comunicación mediante `getOutputStream()` en UTF-8 hasta `"FIN"`, redirección de salida a `resultado_trabajador.log` y espera con `waitFor()`.
+
 ---
 
 ### [Ejercicios Hilos](Ejercicios%20Hilos)
@@ -113,6 +118,10 @@ javac GeneradorNotas.java FiltroReporte.java
 cd "Ejercicios Procesos/Actividad02_NetDiag"
 javac NetDiag.java
 java NetDiag
+
+cd "Ejercicios Procesos"
+javac Actividad4/Trabajador.java Actividad4/Orquestador.java
+java Actividad4.Orquestador
 ```
 
 #### 3. Ejercicios de Hilos
